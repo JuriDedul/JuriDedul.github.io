@@ -50,7 +50,7 @@ main {
   box-shadow: 0 10px 40px #344b5918;
 }
 
-/* header and footer */
+/* HEADER AND FOOTER section */
 
 header {
   border-bottom: 5px solid #9c7104;
@@ -63,6 +63,8 @@ footer {
 footer p {
   text-align: center;
 }
+
+/* MAIN contents and all that stuff I think */
 
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Lora', sans-serif;
@@ -187,7 +189,7 @@ dialog video {
 }
 
 
-/* 3d printed gallery section */
+/* 3D PRINTED GALLERY section */
 
 .gallery {
   display: grid;
@@ -195,23 +197,26 @@ dialog video {
   gap: 1rem;
 }
 
-.gallery a {
+.gallery a,
+.project-image {
   display: block;
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 5px;
 }
 
-.gallery img {
+.gallery img,
+.project-image img {
   display: block;
-  width: 100%; 
-  height: 100%;   
-  object-fit: cover;    /* cut, not stretch image */
-  object-position: center; /* cut from the centre */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   border-radius: 5px;
 }
 
-.gallery a:hover img {
+.gallery a:hover img,
+.project-image:hover img {
   opacity: 0.85;
 }
 
@@ -227,4 +232,113 @@ dialog video {
   max-width: 95vw;
   max-height: 95vh;
   object-fit: contain;  /* show entire picture without the cut */
+}
+
+.gallery figure,
+.project-image figure {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gallery figcaption,
+.project-image figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.4rem 0.6rem;
+  background: #071924b3;
+  color: #fdfcfc;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+/* CAUTION ON THE BOTTOM OF THE PAGE section */
+
+.caution {
+  color: #fa39397a;
+  background-color: #0802021f;
+  font-weight: bold;
+  text-align: center;
+  display: block;
+  margin: 0 auto;
+}
+
+/* PROJECTS PAGE section */
+
+.projects {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem;
+}
+
+.project-text {
+  position: relative;  /* text doesnt influence the height, picture does */
+}
+
+.project-text-inner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.project-text-inner > :first-child {
+  margin-top: 0;
+}
+
+/* if the text is clipped: fade out at the bottom and show a hand cursor */
+.project-text.is-clipped {
+  cursor: pointer;
+}
+
+.project-text.is-clipped .project-text-inner {
+  -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent);
+  mask-image: linear-gradient(to bottom, #000 75%, transparent);
+}
+
+/* behavior for the text dialog */
+
+#text-dialog {
+  width: min(1360px, calc(100vw - 40px));  /* same width as the body */
+  max-width: none;                          /* remove the built-in dialog limit */
+  padding: 0;
+}
+
+.text-dialog-body {
+  display: flow-root;
+  padding: 1.5rem;
+}
+
+/* main projectr image in the project dialog */
+.text-dialog-body img.float-left {
+  float: left;
+  width: 18rem;
+  max-width: 40%;
+  margin: 0 1.5rem 0.5rem 0;
+  border-radius: 5px;
+}
+
+/* additional images in the dialog */
+.text-dialog-body img.float-right {
+  float: right;
+  width: 14rem;
+  max-width: 35%;
+  margin: 0 0 0.5rem 1.5rem;
+  border-radius: 5px;
+}
+
+/* additional images in the small block on the page */
+.project-text img.float-right {
+  float: right;
+  width: 35%;
+  margin: 0 0 0.5rem 1rem;
+  border-radius: 5px;
 }

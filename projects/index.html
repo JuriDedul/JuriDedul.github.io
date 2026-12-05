@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-US">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta name="Author" content="Juri Dedul" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="Description" content="Juri Dedul`s webpage serving as a testing playground for new ideas and as a demostration of things =)" />
+
+        <title>Juri Dedul`s TEST Webpage</title>
+        <link href="/image/icon.png" rel="icon">
+        <link href="/style.css" type="text/css" rel="stylesheet" />
+
+        <!-- Fetching fonts from Google Fonts (they are free to) -->
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400;1,700&family=Honk:MORF@15&family=Lora:ital,wght@0,400..700;1,400..700&family=Nanum+Gothic&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400;1,700&family=Honk:MORF@15&family=Nanum+Gothic&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+
+    </head>
+
+    <body>
+    <header>
+      <h1>Juri Dedul`s Webpage</h1>
+    </header>
+
+    <main class="wide">
+      
+      <section class="projects">
+
+        <article class="project">
+          <a class="project-image" href="../3dprinting/images/lenin1.jpg">
+            <figure>
+              <img src="../3dprinting/images/lenin1.jpg" alt="Lenin bust">
+              <figcaption>Lenin bust (made to order)</figcaption>
+            </figure>
+          </a>
+
+          <div class="project-text">
+            <div class="project-text-inner">
+              <h2>Project name</h2>
+              <img class="float-right" src="../3dprinting/images/soldering_octopus.jpg" alt="just some random test picture">
+              <p>THE LOOOOOONG ARTICLE, REALLY LONG... Yeah its actually really long and spans multiple lines. thats a test article. 
+                lumus luctus purus eu metus. Nullam eget dolor vel libero tincidunt tincidunt. Sed nec risus nec justo tincidunt 
+                tincidunt. Sed nec risus nec justo tincidunt tincidunt.OONG ARTICLE, REALLY LONG... Yeah its actually really long and spans multiple lines. thats a test article. 
+                lumus luctus purus eu metus. Nullam eget dolor vel libero tincidunt tincidunt. Sed nec risus nec justo tincidunt 
+                tincidunt. Sed nec risus nec justo tincidunt ti</p>
+                
+                <p>THE LOOOOOONG ARTICLE, REALLY LONG... Yeah its actually really long and spans multiple lines. thats a test article. 
+                lumus luctus purus eu metus. Nullam eget dolor vel libero tincidunt tincidunt. Sed nec risus nec justo tincidunt 
+                tincidunt. Sed nec risus nec justo tincidunt tincidunt.</p>
+
+                <p>THE LOOOOOONG ARTICLE, REALLY LONG... Yeah its actually really long and spans multiple lines. thats a test article. 
+                lumus luctus purus eu metus. Nullam eget dolor vel libero tincidunt tincidunt. Sed nec risus nec justo tincidunt 
+                tincidunt. Sed nec risus nec justo tincidunt tincidunt.</p>
+            </div>
+          </div>
+        </article>
+
+      </section>
+        
+      <!-- Buttons on the right of the screen -->
+      <nav>
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../3dprinting">3D-Printing</a></li>
+          <li><a href="./">Projects</a></li>
+          <li><a href="#">Latest music</a></li>
+          <li><a href="https://www.linkedin.com/in/juridedul/">LinkedIn</a></li>
+          <li id="rickroll"><a href="#">Roll</a></li>
+        </ul>
+      </nav>
+    </main>
+
+    <!-- RICKROLL SECTION -->
+    <footer>
+      <p>&copy; 1756 - 2026 Juri the Dedul inc. | All rights reserved</p>
+    </footer>
+
+    <dialog id="video-dialog">  
+      <video src="../video/rickroll.mp4" controls></video>
+      <form method="dialog"><button>Закрыть</button></form>
+    </dialog>
+
+    <script>
+      const dialog = document.getElementById('video-dialog');
+      const video = dialog.querySelector('video');
+
+      document.querySelector('#rickroll a').addEventListener('click', (e) => {
+        e.preventDefault();
+        dialog.showModal();
+        video.volume = 0.5;
+        video.play();
+      });
+
+      dialog.addEventListener('close', () => video.pause());
+    </script>
+
+    <!-- Project script section -->
+
+    <<dialog id="image-dialog">
+      <img alt="">
+    </dialog>
+
+    <dialog id="text-dialog">
+      <div class="text-dialog-body"></div>
+    </dialog>
+
+    <script>
+      // --- for pictures ---
+      const imgDialog = document.getElementById('image-dialog');
+      const bigImg = imgDialog.querySelector('img');
+
+      document.querySelectorAll('.gallery a, .project-image').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          bigImg.src = link.href;
+          bigImg.alt = link.querySelector('img').alt;
+          imgDialog.showModal();
+        });
+      });
+
+      imgDialog.addEventListener('click', () => imgDialog.close());
+
+      // --- for long project text ---
+      const textDialog = document.getElementById('text-dialog');
+      const textBody = textDialog.querySelector('.text-dialog-body');
+      const boxes = document.querySelectorAll('.project-text');
+
+      function markClipped() {
+        boxes.forEach((box) => {
+          const inner = box.querySelector('.project-text-inner');
+          box.classList.toggle('is-clipped', inner.scrollHeight > inner.clientHeight);
+        });
+      }
+
+      boxes.forEach((box) => {
+        box.addEventListener('click', (e) => {
+          if (!box.classList.contains('is-clipped')) return;
+          if (e.target.closest('a')) return;   // links inside the box should not trigger the dialog
+          const mainImg = box.closest('.project').querySelector('.project-image img');
+          const pic = mainImg.cloneNode();   // копия <img> с тем же src и alt
+          pic.className = 'float-left';
+
+          textBody.replaceChildren(pic);
+          textBody.insertAdjacentHTML('beforeend', box.querySelector('.project-text-inner').innerHTML);
+          textDialog.showModal();
+          textDialog.showModal();
+        });
+      });
+
+      // click outside the dialog to close it
+      textDialog.addEventListener('click', (e) => {
+        if (e.target === textDialog) textDialog.close();
+      });
+
+      document.fonts.ready.then(markClipped); 
+      window.addEventListener('resize', markClipped);
+    </script>
+
