@@ -61,12 +61,11 @@
       </section>
         
       <!-- Buttons on the right of the screen -->
-      <nav>
+      <nav class="navbuttons">
         <ul>
           <li><a href="../">Home</a></li>
           <li><a href="../3dprinting">3D-Printing</a></li>
           <li><a href="./">Projects</a></li>
-          <li><a href="#">Latest music</a></li>
           <li><a href="https://www.linkedin.com/in/juridedul/">LinkedIn</a></li>
           <li id="rickroll"><a href="#">Roll</a></li>
         </ul>
@@ -99,7 +98,7 @@
 
     <!-- Project script section -->
 
-    <<dialog id="image-dialog">
+    <dialog id="image-dialog">
       <img alt="">
     </dialog>
 
@@ -146,7 +145,7 @@
           textBody.replaceChildren(pic);
           textBody.insertAdjacentHTML('beforeend', box.querySelector('.project-text-inner').innerHTML);
           textDialog.showModal();
-          textDialog.showModal();
+
         });
       });
 

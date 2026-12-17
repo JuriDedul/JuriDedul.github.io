@@ -64,7 +64,7 @@ footer p {
   text-align: center;
 }
 
-/* MAIN contents and all that stuff I think */
+/* MAIN contents and all that stuff */
 
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Lora', sans-serif;
@@ -111,7 +111,8 @@ a:active {
   background-color: #344b5907;
 }
 
-a[href^="http"]:not(nav a)::after {
+/* External link styling (adds external link icon at the end of links) */
+a[href^="http"]:not(.navbuttons a)::after {
 
   content: "";
   display: inline-block;
@@ -129,38 +130,39 @@ li {
   line-height: 1.6;
 }
 
-nav a {
+.navbuttons a {
   display:block;
   text-decoration: none;
   outline-color: none;
   text-align: center;
-  line-height: 3;
-  color: black;
+  line-height: 1.5;
+  color: #9c7104;
   font-family: 'Lora', sans-serif;
   text-transform: uppercase;                            
   font-weight: 700;
   font-size: 1.1rem;
   border: 1px solid #9c7104;
   border-radius: 5px;
+  padding: 0.85rem 0rem;
 }
-nav li {
+.navbuttons li {
   margin: 10px;
   list-style-type: none;
 }
-nav {
+.navbuttons {
   margin: 1rem 0;
 }
 
-nav a:link {
+.navbuttons a:link {
   background-color: #344b5907;
   color: #9c7104;
 }
-nav a:hover {
+.navbuttons a:hover {
   background-color: #63624825;
   color: #9c7104;
 }
 
-nav a:active {
+.navbuttons a:active {
   background-color: #344b5907;
   color: #ce1f64;
 }
