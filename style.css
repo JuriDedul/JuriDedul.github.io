@@ -130,6 +130,13 @@ li {
   line-height: 1.6;
 }
 
+/* Make nav column as tall as the content so it can be sticky */
+main > nav {
+  position: sticky;
+  top: 1rem;
+  align-self: start;
+}
+
 .navbuttons a {
   display:block;
   text-decoration: none;
